@@ -1,0 +1,18 @@
+# Set index.html as the default page for this folder
+DirectoryIndex index.html
+
+# Prevent directory listing (stops people browsing api/ and seeing all file names)
+Options -Indexes
+
+# Block direct browser access to config.php (it should only ever be
+# included by other PHP files, never requested directly)
+<Files "config.php">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Block direct access to schema.sql and setup_admin.php once you're done with them
+<Files "schema.sql">
+    Order allow,deny
+    Deny from all
+</Files>
